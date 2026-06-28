@@ -10,46 +10,68 @@ export type Course = {
 
 export const courses: Course[] = [
   {
-    code: "MATH 415",
-    title: "Mathematical Biology",
-    term: "Spring 2026",
+    code: "MATH 401",
+    title: "Mathematical Analysis",
+    term: "Current",
     level: "Undergraduate",
     current: true,
-    description:
-      "An introduction to deterministic and stochastic models of biological systems, including population dynamics, epidemiology, and biochemical kinetics.",
-    resources: [
-      { label: "Syllabus (PDF)", href: "#" },
-      { label: "Lecture Notes", href: "#" },
-    ],
+    description: "",
+  },
+  {
+    code: "STAT 443",
+    title: "Applied Probability",
+    term: "Current",
+    level: "Undergraduate",
+    current: true,
+    description: "",
+  },
+  {
+    code: "MATH 512",
+    title: "Dynamical Systems",
+    term: "",
+    level: "Graduate",
+    current: false,
+    description: "",
+  },
+  {
+    code: "MATH 501",
+    title: "Mathematical Analysis",
+    term: "",
+    level: "Graduate",
+    current: false,
+    description: "",
+  },
+  {
+    code: "MATH 502",
+    title: "Functional Analysis",
+    term: "",
+    level: "Graduate",
+    current: false,
+    description: "",
+  },
+  {
+    code: "MATH 220",
+    title: "Linear Algebra",
+    term: "",
+    level: "Undergraduate",
+    current: false,
+    description: "",
   },
   {
     code: "MATH 583",
-    title: "Dynamical Systems & Applications",
-    term: "Fall 2025",
+    title: "Computational Neuroscience",
+    term: "",
     level: "Graduate",
     current: false,
-    description:
-      "Stability theory, bifurcation analysis, and qualitative methods for nonlinear differential equations, with applications drawn from the life sciences.",
-    resources: [{ label: "Syllabus (PDF)", href: "#" }],
+    description: "",
   },
   {
-    code: "MATH 273",
-    title: "Calculus III",
-    term: "Fall 2025",
+    code: "STAT 456/556",
+    title: "Introduction to Statistical Theory",
+    term: "",
     level: "Undergraduate",
     current: false,
-    description:
-      "Multivariable calculus: vectors, partial derivatives, multiple integrals, and vector calculus.",
-  },
-  {
-    code: "MATH 564",
-    title: "Partial Differential Equations",
-    term: "Spring 2025",
-    level: "Graduate",
-    current: false,
-    description:
-      "Theory and methods for PDEs, including reaction–diffusion equations and their analysis via maximum principles and spectral theory.",
-    resources: [{ label: "Lecture Notes", href: "#" }],
+    description: "",
   },
 ];
 

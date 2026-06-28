@@ -9,6 +9,10 @@ export type ResearchArea = {
   overview: string[];
   /** KaTeX (display) equations rendered on the detail page. */
   equations: { label: string; tex: string }[];
+  /** Path relative to /public, e.g. "/images/epidemiology.jpg" */
+  image?: string;
+  /** Alt text for the figure image. */
+  imageAlt?: string;
   featuredPublication?: string;
   collaborators?: string[];
   funding?: string[];
@@ -36,6 +40,8 @@ export const researchAreas: ResearchArea[] = [
         tex: "\\frac{dS}{dt} = -\\beta S I,\\quad \\frac{dI}{dt} = \\beta S I - \\gamma I,\\quad \\frac{dR}{dt} = \\gamma I",
       },
     ],
+    image: "/images/epidemiology.jpg",
+    imageAlt: "Mathematical epidemiology figure",
     featuredPublication:
       "Wang, X. & Zhao, X.-Q. (2024). Threshold dynamics of a reaction–diffusion cholera model.",
     collaborators: ["X.-Q. Zhao (Memorial University)", "J. Wu (York University)"],
@@ -88,6 +94,8 @@ export const researchAreas: ResearchArea[] = [
         tex: "\\operatorname{Re}\\,\\lambda(\\mu_c) = 0,\\qquad \\frac{d}{d\\mu}\\operatorname{Re}\\,\\lambda\\big|_{\\mu_c} \\neq 0",
       },
     ],
+    image: "/images/dynamical-systems.gif",
+    imageAlt: "Dynamical systems figure",
     featuredPublication:
       "Wang, X. & Wang, F.-B. (2022). Persistence and bifurcation in a periodic environment.",
     collaborators: ["F.-B. Wang (Chang Gung University)"],
@@ -113,6 +121,8 @@ export const researchAreas: ResearchArea[] = [
         tex: "\\partial_t p = -\\partial_x\\!\\big(a(x)p\\big) + \\tfrac12\\,\\partial_x^2\\!\\big(b(x)p\\big)",
       },
     ],
+    image: "/images/stochastic-modeling.jpg",
+    imageAlt: "Stochastic modeling figure",
   },
   {
     slug: "network-models",

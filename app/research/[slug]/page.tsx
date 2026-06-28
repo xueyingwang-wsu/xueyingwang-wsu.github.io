@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import { Container } from "@/components/Container";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
@@ -71,14 +72,30 @@ export default async function ResearchDetailPage({
               </div>
             </section>
 
-            <section>
-              <h2 className="font-display text-2xl font-semibold text-charcoal dark:text-offwhite">
-                Figures & simulations
-              </h2>
-              <div className="mt-4 flex h-56 items-center justify-center rounded-2xl border border-dashed border-warmgray/70 bg-warmgray/10 text-center text-sm text-charcoal/50 dark:border-white/15 dark:bg-white/[0.02] dark:text-offwhite/50">
-                Interactive visualization slot — ready for a D3.js / Plotly figure.
-              </div>
-            </section>
+            {area.image && (
+              <section>
+                <h2 className="font-display text-2xl font-semibold text-charcoal dark:text-offwhite">
+                  Figures
+                </h2>
+                <div className="mt-4 overflow-hidden rounded-2xl border border-warmgray/60 dark:border-white/10">
+                  {area.image.endsWith(".gif") ? (
+                    <img
+                      src={area.image}
+                      alt={area.imageAlt ?? area.title}
+                      className="w-full object-cover"
+                    />
+                  ) : (
+                    <Image
+                      src={area.image}
+                      alt={area.imageAlt ?? area.title}
+                      width={800}
+                      height={500}
+                      className="w-full object-cover"
+                    />
+                  )}
+                </div>
+              </section>
+            )}
           </div>
 
           <aside className="space-y-6">

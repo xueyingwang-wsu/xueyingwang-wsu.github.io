@@ -58,7 +58,7 @@ export default function TeachingPage() {
           </div>
         </section>
 
-        <section>
+        {/* <section>
           <SectionHeading eyebrow="Support" title="Student resources" />
           <div className="mt-6 grid gap-5 sm:grid-cols-3">
             {studentResources.map((r, i) => (
@@ -74,7 +74,7 @@ export default function TeachingPage() {
               </Reveal>
             ))}
           </div>
-        </section>
+        </section> */}
       </Container>
     </>
   );

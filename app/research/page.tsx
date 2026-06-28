@@ -54,7 +54,7 @@ export default function ResearchPage() {
           ))}
         </div>
 
-        <div className="mt-12 rounded-2xl border border-warmgray/60 bg-gradient-to-br from-sciblue/5 to-sage/5 p-8 dark:border-white/10">
+        {/* <div className="mt-12 rounded-2xl border border-warmgray/60 bg-gradient-to-br from-sciblue/5 to-sage/5 p-8 dark:border-white/10">
           <h2 className="font-display text-xl font-semibold text-charcoal dark:text-offwhite">
             Interactive visualizations
           </h2>
@@ -68,7 +68,7 @@ export default function ResearchPage() {
               See an example topic page
             </ArrowLink>
           </div>
-        </div>
+        </div> */}
       </Container>
     </>
   );

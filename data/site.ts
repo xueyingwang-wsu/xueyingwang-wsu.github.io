@@ -18,8 +18,8 @@ export const site = {
 
 // Headline figures shown in the hero stats card. Placeholders — edit freely.
 export const heroStats: { num: string; label: string }[] = [
-  { num: "60+", label: "Papers" },
-  { num: "8", label: "Students" },
+  { num: "50+", label: "Papers" },
+  { num: "16+", label: "Students" },
   { num: "15+", label: "Yrs Research" },
 ];
 
@@ -30,7 +30,7 @@ export const nav: NavItem[] = [
   { label: "Research", href: "/research" },
   { label: "Publications", href: "/publications" },
   { label: "Teaching", href: "/teaching" },
-  { label: "Talks", href: "/talks" },
+  // { label: "Talks", href: "/talks" },
   // { label: "Blog", href: "/blog" }, // temporarily disabled — re-enable to restore the blog
   { label: "Contact", href: "/contact" },
 ];

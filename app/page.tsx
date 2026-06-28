@@ -7,27 +7,29 @@ import { site } from "@/data/site";
 
 const timeline: TimelineEntry[] = [
   {
-    period: "2018 — Present",
+    period: "2019 — Present",
     title: "Professor of Mathematics",
     org: `${site.institution}, Pullman, WA`,
-    detail: "Leading a research group in mathematical biology and epidemiology.",
   },
   {
-    period: "2013 — 2018",
+    period: "2013 — 2019",
     title: "Assistant → Associate Professor",
     org: "Washington State University",
-    detail: "Established a program on spatial epidemic models and dynamical systems.",
   },
   {
-    period: "2011 — 2013",
+    period: "2010 — 2013",
+    title: "Visiting Assistant Professor",
+    org: "Texas A&M University",
+  },
+  {
+    period: "2009 — 2010",
     title: "Postdoctoral Fellow",
-    org: "Mathematical Biosciences Institute, Ohio State University",
+    org: "Statistical and Applied Mathematical Sciences Institute (SAMSI)",
   },
   {
-    period: "2006 — 2011",
-    title: "Ph.D. in Applied Mathematics",
-    org: "University of Florida",
-    detail: "Dissertation on dynamical systems and mathematical epidemiology.",
+    period: "2002-2009",
+    title: "Ph.D in Mathematics",
+    org: "Ohio State University",
   },
 ];
 
