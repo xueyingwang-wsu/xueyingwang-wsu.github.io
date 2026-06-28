@@ -8,7 +8,7 @@ export const site = {
     "Investigating complex biological systems through mathematical modeling, computational analysis, and interdisciplinary research.",
   institutionShort: "WSU",
   email: "xueying.wang@wsu.edu",
-  office: "Neill Hall 403, Pullman, WA 99164",
+  office: "Neill Hall 201, Pullman, WA 99164",
   // Drop a CV PDF at public/cv.pdf, or point this at an external link.
   cv: "#",
   // Used for SEO / Open Graph. Set to the final deployed origin.
