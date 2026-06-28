@@ -27,7 +27,7 @@ export const researchAreas: ResearchArea[] = [
     summary:
       "Deriving basic reproduction numbers and characterizing the global stability of compartmental and structured population models for waterborne and vector-borne disease.",
     overview: [
-      "Infectious disease dynamics emerge from the interplay of host behavior, pathogen biology, and the environment. We build and rigorously analyze compartmental models that capture these mechanisms while remaining tractable.",
+      "Infectious disease dynamics emerge from the interplay of host behavior, pathogen biology, and the environment. We build and rigorously analyze compartmental models that capture these mechanisms while remaining mathematically tractable.",
       "A central object is the basic reproduction number, which acts as a sharp threshold separating disease extinction from persistence. We use the next-generation operator together with monotone dynamical systems theory to establish global stability results.",
     ],
     equations: [
