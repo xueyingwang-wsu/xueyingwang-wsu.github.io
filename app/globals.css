@@ -1,0 +1,107 @@
+@import "katex/dist/katex.min.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-offwhite text-charcoal antialiased dark:bg-charcoal dark:text-offwhite;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  ::selection {
+    @apply bg-crimson/20;
+  }
+
+  /* Focus visibility for keyboard users */
+  :focus-visible {
+    @apply outline-none ring-2 ring-crimson ring-offset-2 ring-offset-offwhite dark:ring-offset-charcoal;
+  }
+}
+
+@layer components {
+  /* Subtle grid texture used behind hero/section backgrounds */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(26, 26, 26, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(26, 26, 26, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .dark .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  }
+
+  .hero-drift {
+    color: #355c7d;
+    animation: heroDrift 22s ease-in-out infinite;
+  }
+  .dark .hero-drift {
+    color: #8fa998;
+  }
+
+  /* Blog / long-form typography */
+  .prose-academic {
+    @apply text-[15px] leading-relaxed text-charcoal/85 dark:text-offwhite/85;
+  }
+  .prose-academic h2 {
+    @apply mt-10 mb-3 font-display text-2xl font-semibold text-charcoal dark:text-offwhite;
+  }
+  .prose-academic h3 {
+    @apply mt-8 mb-2 font-display text-xl font-semibold text-charcoal dark:text-offwhite;
+  }
+  .prose-academic p {
+    @apply my-4;
+  }
+  .prose-academic a {
+    @apply font-medium text-crimson underline-offset-2 hover:underline dark:text-crimson-light;
+  }
+  .prose-academic ul {
+    @apply my-4 list-disc space-y-1 pl-6;
+  }
+  .prose-academic ol {
+    @apply my-4 list-decimal space-y-1 pl-6;
+  }
+  .prose-academic blockquote {
+    @apply my-4 border-l-2 border-crimson/50 pl-4 italic text-charcoal/70 dark:text-offwhite/70;
+  }
+  .prose-academic code {
+    @apply rounded bg-warmgray/30 px-1.5 py-0.5 font-mono text-[0.85em] text-crimson-dark dark:bg-white/10 dark:text-crimson-light;
+  }
+  .prose-academic pre {
+    @apply my-5 overflow-x-auto rounded-xl bg-charcoal p-4 text-sm leading-relaxed text-offwhite/90 dark:bg-black/40;
+  }
+  .prose-academic pre code {
+    @apply bg-transparent p-0 text-offwhite/90;
+  }
+  .prose-academic .katex-display {
+    @apply my-5 overflow-x-auto overflow-y-hidden py-1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

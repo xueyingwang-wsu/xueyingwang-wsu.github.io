@@ -1,0 +1,82 @@
+// BLOG TEMPORARILY DISABLED.
+// To re-enable the blog: rename this file back to `page.tsx` (and restore
+// `app/blog/page.tsx.disabled` -> `page.tsx`), add the Blog item back to
+// `nav` in data/site.ts, and re-add the blog routes in app/sitemap.ts.
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { format } from "date-fns";
+import { ArrowLeft, Clock } from "lucide-react";
+import { Container } from "@/components/Container";
+import { Reveal } from "@/components/Reveal";
+import { Badge } from "@/components/ui";
+import { MarkdownContent } from "@/components/MarkdownContent";
+import { getPost, getPostSlugs } from "@/lib/blog";
+
+export function generateStaticParams() {
+  return getPostSlugs().map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  try {
+    const post = getPost(slug);
+    return { title: post.title, description: post.excerpt };
+  } catch {
+    return { title: "Blog" };
+  }
+}
+
+export default async function BlogPostPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const exists = getPostSlugs().includes(slug);
+  if (!exists) notFound();
+  const post = getPost(slug);
+
+  return (
+    <article>
+      <Container className="py-16">
+        <div className="mx-auto max-w-3xl">
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-crimson hover:text-crimson-dark dark:text-crimson-light"
+          >
+            <ArrowLeft className="h-4 w-4" /> All notes
+          </Link>
+
+          <Reveal>
+            <header className="mt-6 border-b border-warmgray/60 pb-8 dark:border-white/10">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-charcoal/50 dark:text-offwhite/50">
+                <time>{format(new Date(post.date), "MMMM d, yyyy")}</time>
+                <span>·</span>
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="h-3.5 w-3.5" /> {post.readingTime} min read
+                </span>
+              </div>
+              <h1 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight text-charcoal sm:text-4xl dark:text-offwhite">
+                {post.title}
+              </h1>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {post.tags.map((t) => (
+                  <Badge key={t}>{t}</Badge>
+                ))}
+              </div>
+            </header>
+          </Reveal>
+
+          <div className="mt-8">
+            <MarkdownContent source={post.content} />
+          </div>
+        </div>
+      </Container>
+    </article>
+  );
+}

@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm -v)",
+      "Bash(git rev-parse *)",
+      "Bash(npm install *)",
+      "Bash(node -e \"console.log\\(require\\('next/package.json'\\).version\\)\")",
+      "Bash(node -e \"console.log\\('next', require\\('next/package.json'\\).version, '| react', require\\('react/package.json'\\).version\\)\")",
+      "Bash(npm run *)",
+      "PowerShell($p = \"C:\\\\Users\\\\CharlesLiu\\\\Documents\\\\GitHub\\\\xueying-wang-website\"; \"people exists: \" + \\(Test-Path \"$p\\\\app\\\\people\"\\); \"people.ts exists: \" + \\(Test-Path \"$p\\\\data\\\\people.ts\"\\); \"blog exists: \" + \\(Test-Path \"$p\\\\app\\\\blog\"\\); try { Rename-Item \"$p\\\\app\\\\blog\" \"_blog.disabled\" -ErrorAction Stop; \"renamed ok\" } catch { \"rename failed: \" + $_.Exception.Message })",
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(Get-CimInstance *)",
+      "PowerShell(Remove-Item *)",
+      "Bash(npx tsc *)",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(npx next *)",
+      "WebFetch(domain:scholar.google.com)"
+    ]
+  }
+}

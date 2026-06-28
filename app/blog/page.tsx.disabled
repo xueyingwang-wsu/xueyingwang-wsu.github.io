@@ -1,0 +1,69 @@
+// BLOG TEMPORARILY DISABLED.
+// To re-enable: rename this file back to `page.tsx` (and restore
+// `app/blog/[slug]/page.tsx.disabled` -> `page.tsx`), add the Blog item back
+// to `nav` in data/site.ts, and re-add the blog routes in app/sitemap.ts.
+import type { Metadata } from "next";
+import Link from "next/link";
+import { format } from "date-fns";
+import { Clock } from "lucide-react";
+import { Container } from "@/components/Container";
+import { PageHeader } from "@/components/PageHeader";
+import { Reveal } from "@/components/Reveal";
+import { Badge } from "@/components/ui";
+import { getAllPosts } from "@/lib/blog";
+
+export const metadata: Metadata = {
+  title: "Blog & Notes",
+  description:
+    "Research insights, mathematical notes, and computational tutorials on mathematical biology and modeling.",
+};
+
+export default function BlogPage() {
+  const posts = getAllPosts();
+
+  return (
+    <>
+      <PageHeader
+        eyebrow="Blog & Notes"
+        title="Research notes & tutorials"
+        description="Short, technical pieces on the ideas behind the models — intuition, derivations, and practical computation."
+      />
+
+      <Container className="py-16">
+        {posts.length === 0 ? (
+          <p className="text-charcoal/60 dark:text-offwhite/60">No posts yet — check back soon.</p>
+        ) : (
+          <div className="grid gap-6">
+            {posts.map((post, i) => (
+              <Reveal key={post.slug} delay={i * 0.05}>
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="group block rounded-2xl border border-warmgray/60 bg-white/50 p-6 transition-all hover:-translate-y-0.5 hover:border-crimson/40 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-crimson-light/40"
+                >
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-charcoal/50 dark:text-offwhite/50">
+                    <time>{format(new Date(post.date), "MMMM d, yyyy")}</time>
+                    <span>·</span>
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="h-3.5 w-3.5" /> {post.readingTime} min read
+                    </span>
+                  </div>
+                  <h2 className="mt-2 font-display text-xl font-semibold text-charcoal transition-colors group-hover:text-crimson dark:text-offwhite dark:group-hover:text-crimson-light">
+                    {post.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-charcoal/70 dark:text-offwhite/70">
+                    {post.excerpt}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {post.tags.map((t) => (
+                      <Badge key={t}>{t}</Badge>
+                    ))}
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        )}
+      </Container>
+    </>
+  );
+}
