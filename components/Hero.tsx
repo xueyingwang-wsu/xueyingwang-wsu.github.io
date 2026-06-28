@@ -7,9 +7,6 @@ import { Container } from "./Container";
 import { HeroBackground } from "./HeroBackground";
 
 export function Hero() {
-  const [first, ...restParts] = site.name.split(" ");
-  const last = restParts.join(" ");
-
   return (
     <section className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden">
       <HeroBackground />
@@ -24,10 +21,13 @@ export function Hero() {
             {site.shortTitle} · {site.institution}
           </div>
 
-          <h1 className="mb-[0.4rem] font-display text-[clamp(3rem,6vw,5rem)] font-light leading-[1.05] tracking-tight text-charcoal dark:text-offwhite">
-            {first}
-            <br />
-            <em className="italic text-crimson dark:text-crimson-light">{last}</em>
+          <h1 className="mb-[0.4rem] font-display text-[clamp(3rem,6vw,5rem)] font-light leading-[1.05] tracking-tight">
+            <span className="block text-charcoal dark:text-offwhite">Xueying</span>
+            <em className="block italic text-crimson dark:text-crimson-light">Wang</em>
+            <span className="mt-2 block text-[clamp(1.1rem,2.2vw,1.8rem)] font-light tracking-[0.14em]">
+              <span className="text-crimson dark:text-crimson-light">王</span>
+              <span className="text-charcoal dark:text-offwhite">雪莹</span>
+            </span>
           </h1>
 
           <p className="mb-[0.3rem] text-[0.95rem] text-[#6b6562] dark:text-offwhite/60">
@@ -35,7 +35,7 @@ export function Hero() {
           </p>
           <p className="mb-[2rem] flex items-center gap-2 text-[0.88rem] text-[#6b6562] dark:text-offwhite/60">
             <span className="inline-block h-px w-[18px] bg-warmgray" />
-            {site.department}, {site.institutionShort}
+            {site.department}, {site.institution}
           </p>
 
           <p className="mb-[2.5rem] max-w-[480px] border-l-2 border-crimson pl-[1.2rem] text-[1.08rem] leading-[1.75] text-[#4a4340] dark:text-offwhite/80">

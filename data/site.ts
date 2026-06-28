@@ -1,6 +1,6 @@
 export const site = {
   name: "Xueying Wang",
-  title: "Professor of Mathematical Biology",
+  title: "Professor of Mathematics",
   shortTitle: "Mathematical Biology",
   department: "Department of Mathematics & Statistics",
   institution: "Washington State University",
